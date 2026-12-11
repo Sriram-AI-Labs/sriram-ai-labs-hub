@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="QA Productivity Hub — practical calculators, templates, AI workflows and agents for modern software testing teams.">
+<title>QA Productivity Hub | Work smarter. Test better.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#172235;--muted:#64748b;--paper:#f7f9fc;--white:#fff;--navy:#101b2d;--navy2:#17263d;
+ --blue:#356df3;--blue2:#eaf0ff;--cyan:#16a6b6;--green:#138a68;--line:#e5eaf2;
+ --shadow:0 18px 55px rgba(24,43,76,.09);--radius:18px;--max:1160px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.topline{background:#0d1728;color:#cbd5e1;font-size:12px;padding:9px 0;text-align:center;letter-spacing:.02em}
+.topline strong{color:#fff}.topline span{color:#91b4ff}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(226,232,240,.85)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.6px;white-space:nowrap}.brand-copy{display:flex;flex-direction:column;gap:2px;line-height:1.05}.brand-owner{font:700 9px "Space Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#718096}.brand-name{font:800 16px Manrope,sans-serif;letter-spacing:-.55px}.brand-name em{font-style:normal;color:var(--blue)}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#3978ff,#1748c5);display:grid;place-items:center;color:white;box-shadow:0 7px 18px #356df344}
+.brand-mark svg{width:21px;height:21px}.brand em{font-style:normal;color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:28px;color:#536176;font-size:13px;font-weight:600}
+.navlinks a:hover{color:var(--blue)}.navright{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:10px;font-size:13px;font-weight:700;border:1px solid transparent;transition:.2s;cursor:pointer}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 7px 16px #356df32b}.btn-primary:hover{background:#245be0;transform:translateY(-2px)}
+.btn-quiet{background:white;border-color:var(--line);color:var(--ink)}.btn-quiet:hover{border-color:#b8c9f8;background:#f8faff}
+.menu{display:none;background:white;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#101b2d 0%,#142844 58%,#183a60 100%);color:white;padding:92px 0 86px}
+.hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-130px;top:-260px;background:radial-gradient(circle,#2e69dd44,transparent 68%)}
+.hero:after{content:"";position:absolute;inset:0;opacity:.14;background-image:linear-gradient(#9ab5e5 1px,transparent 1px),linear-gradient(90deg,#9ab5e5 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,black)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a9c4ff;font:11px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.12em;margin-bottom:22px}
+.eyebrow:before{content:"";width:24px;height:1px;background:#7fa7ff}
+.hero h1{font:800 clamp(40px,5.2vw,65px)/1.06 Manrope,sans-serif;letter-spacing:-2.8px;margin:0;max-width:680px}
+.hero h1 span{color:#8fb2ff}
+.hero-copy{font-size:16px;line-height:1.8;color:#c1ccdc;max-width:560px;margin:24px 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero .btn-primary{background:#fff;color:#1748bd;box-shadow:none}.hero .btn-primary:hover{background:#eaf0ff}.hero .btn-ghost{color:#fff;border-color:#ffffff48;background:#ffffff0a}.hero .btn-ghost:hover{background:#ffffff16}
+.hero-note{margin-top:28px;color:#9fb0c7;font-size:12px;display:flex;gap:18px;flex-wrap:wrap}.hero-note span{display:flex;align-items:center;gap:7px}.tick{color:#63d7b2;font-weight:bold}
+.dashboard{background:#fff;border:1px solid #ffffff35;border-radius:18px;padding:19px;color:var(--ink);box-shadow:0 28px 70px #07122566;transform:rotate(1deg)}
+.dash-top{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 16px;border-bottom:1px solid var(--line)}
+.dash-brand{font:700 12px Manrope}.live{font:10px "Space Mono";color:var(--green);background:#e9f8f1;padding:6px 9px;border-radius:20px}
+.dash-label{font:10px "Space Mono";color:#8a97a9;text-transform:uppercase;letter-spacing:.1em;margin:18px 0 8px}
+.dash-title{font:700 19px Manrope;margin-bottom:16px}
+.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fbfcff}
+.metric small{display:block;color:#8290a4;font-size:10px;margin-bottom:8px}.metric b{font:700 21px Manrope}.metric i{font-style:normal;color:var(--green);font-size:10px;margin-left:5px}
+.progress-list{margin-top:16px;display:grid;gap:12px}.progress-row{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:11px;color:#64748b}.bar{grid-column:1/3;height:6px;background:#edf1f7;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#3978ff,#20b7c4)}
+.dash-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;color:#8190a5}
+.trust{background:white;border-bottom:1px solid var(--line)}.trust-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:21px 0;color:#8290a4;font-size:11px}
+.trust-label{font:10px "Space Mono";letter-spacing:.1em;text-transform:uppercase}.trust-items{display:flex;gap:30px;flex-wrap:wrap;font-weight:700;color:#64748b}
+section{padding:86px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.kicker{font:11px "Space Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:13px}
+h2{font:800 clamp(29px,3.5vw,43px)/1.13 Manrope,sans-serif;letter-spacing:-1.7px;margin:0;color:var(--ink)}
+.section-intro{color:var(--muted);font-size:14px;line-height:1.8;max-width:510px;margin:13px 0 0}
+.text-link{font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}.text-link:hover{text-decoration:underline}
+.pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.pillar{background:white;border:1px solid var(--line);border-radius:15px;padding:23px 21px;transition:.2s;min-height:220px}
+.pillar:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d7fb}
+.pillar-icon{width:42px;height:42px;border-radius:12px;background:var(--blue2);display:grid;place-items:center;color:var(--blue);font-size:19px;margin-bottom:18px}
+.pillar:nth-child(2) .pillar-icon{background:#e8f7f2;color:#138a68}.pillar:nth-child(3) .pillar-icon{background:#fff4e5;color:#b7791f}.pillar:nth-child(4) .pillar-icon{background:#f1eefe;color:#7954c7}
+.pillar h3{font:700 16px Manrope;margin:0 0 9px}.pillar p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 16px}.pillar-foot{font:10px "Space Mono";color:#8a97a9;text-transform:uppercase;letter-spacing:.06em}
+.soft{background:#f0f4fa}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.tool-card{background:white;border:1px solid var(--line);border-radius:14px;padding:21px;display:flex;flex-direction:column;min-height:225px}
+.tool-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.tool-symbol{width:36px;height:36px;border-radius:10px;background:#edf3ff;color:#356df3;display:grid;place-items:center;font-size:17px}
+.status{font:9px "Space Mono";padding:5px 7px;border-radius:20px;background:#edf2f8;color:#718096;text-transform:uppercase;letter-spacing:.04em}
+.status.demo{background:#e8f7f2;color:#168565}
+.tool-card h3{font:700 15px Manrope;margin:0 0 8px}.tool-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 18px;flex:1}
+.tool-link{font-size:12px;color:var(--blue);font-weight:700;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.tool-link:hover{text-decoration:underline}
+.calculator-panel{margin-top:20px;background:#fff;border:1px solid #dce5f2;border-radius:16px;padding:23px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.calc-copy h3{font:700 17px Manrope;margin:0 0 8px}.calc-copy p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.calc-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.field label{display:block;font-size:10px;color:#64748b;margin-bottom:6px;font-weight:700}.field input{width:100%;padding:11px;border:1px solid #dce4ef;border-radius:8px;color:var(--ink);outline:none}.field input:focus{border-color:#7da0ff;box-shadow:0 0 0 3px #356df318}
+.calc-result{grid-column:1/-1;background:#f2f6ff;border-radius:9px;padding:10px 13px;font-size:12px;color:#425574;display:none}.calc-result strong{color:#214fcb}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product-card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
+.product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.product-art{height:135px;background:linear-gradient(135deg,#eaf0ff,#dce8ff);padding:19px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-art.green{background:linear-gradient(135deg,#e5f6ef,#d7eee5)}.product-art.amber{background:linear-gradient(135deg,#fff4df,#f9e8c7)}.product-art.purple{background:linear-gradient(135deg,#f0eaff,#e5dcff)}
+.sheet{width:75%;height:95px;background:#fff;border:1px solid #dbe3f1;border-radius:8px;box-shadow:0 9px 20px #294b8118;padding:12px;transform:rotate(-3deg)}
+.sheet-line{height:6px;background:#e9eef6;border-radius:4px;margin:6px 0;width:80%}.sheet-line.short{width:46%}.sheet-line.blue{background:#9bb8ff;width:62%}
+.product-body{padding:20px}.product-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px;font:9px "Space Mono";text-transform:uppercase;color:#8290a4;letter-spacing:.06em}
+.product-body h3{font:700 16px Manrope;margin:0 0 8px}.product-body p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 15px;min-height:61px}
+.product-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.product-tags span{font-size:9px;background:#f1f4f8;color:#65748b;padding:5px 7px;border-radius:5px}
+.product-action{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700}
+.product-action a{color:var(--blue)}
+.workflow{background:var(--navy);color:white}.workflow h2{color:white}.workflow .section-intro{color:#aebbd0}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:34px}
+.workflow-card{border:1px solid #ffffff1c;background:#ffffff08;border-radius:14px;padding:23px;min-height:190px}
+.workflow-card .number{font:11px "Space Mono";color:#8fb2ff}.workflow-card h3{font:700 16px Manrope;margin:17px 0 8px}.workflow-card p{font-size:12px;line-height:1.7;color:#aebbd0;margin:0}
+.workflow-card .mini{display:inline-block;margin-top:17px;font:9px "Space Mono";color:#82d9c1;background:#82d9c11a;padding:6px 8px;border-radius:5px}
+.agent-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}
+.agent-list{display:grid;gap:11px;margin-top:25px}
+.agent-row{display:flex;align-items:center;gap:13px;padding:13px 15px;background:white;border:1px solid var(--line);border-radius:11px}
+.agent-ico{width:34px;height:34px;border-radius:9px;background:#eef2ff;display:grid;place-items:center;color:#5b55bd}
+.agent-row b{display:block;font-size:12px}.agent-row small{display:block;color:#8a97a9;font-size:10px;margin-top:3px}
+.agent-preview{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
+.agent-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+.agent-head b{font:700 14px Manrope}.agent-head small{font-size:10px;color:#8290a4}
+.chat{padding:20px 0;display:grid;gap:13px}.bubble{max-width:88%;padding:12px 14px;border-radius:12px;font-size:11px;line-height:1.7}.bubble.user{background:#edf3ff;color:#3d5279;margin-left:auto;border-bottom-right-radius:3px}.bubble.ai{background:#f3f6f9;color:#45556d;border-bottom-left-radius:3px}
+.generated{border:1px solid #dfe8f3;border-radius:9px;padding:12px;font-size:10px;color:#65748b}.generated b{display:block;color:#27364d;margin-bottom:8px}.case{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #edf1f6}.pass{color:#168565;font-weight:700}
+.roadmap{background:#f0f4fa}.roadmap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:35px}
+.road{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;position:relative}
+.road-num{font:10px "Space Mono";color:var(--blue);letter-spacing:.08em}.road h3{font:700 15px Manrope;margin:12px 0 7px}.road p{font-size:11px;color:var(--muted);line-height:1.65;margin:0}.road ul{padding-left:16px;margin:13px 0 0;color:#637187;font-size:10px;line-height:1.9}
+.affiliate{display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;padding:28px 32px;border:1px solid var(--line);border-radius:15px;background:white;margin-top:30px}
+.affiliate h3{font:700 17px Manrope;margin:0 0 7px}.affiliate p{font-size:12px;color:var(--muted);line-height:1.7;margin:0;max-width:700px}
+.cta{background:linear-gradient(110deg,#eaf0ff,#edf7fa);padding:62px 0}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:32px}.cta p{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0 0}
+footer{background:#0d1728;color:#c3cddd;padding:48px 0 24px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;padding-bottom:35px}
+footer .brand{color:white}footer .brand-owner{color:#9aa9bd}footer .brand-name em{color:#8fb2ff}
+.footer-about{font-size:11px;line-height:1.8;color:#8796ad;max-width:290px;margin-top:14px}
+.footer-col b{display:block;font:700 11px Manrope;color:white;margin-bottom:15px}.footer-col a{display:block;color:#91a0b5;font-size:11px;margin:10px 0}.footer-col a:hover{color:white}
+.footer-bottom{border-top:1px solid #ffffff18;padding-top:20px;display:flex;justify-content:space-between;gap:15px;color:#718198;font-size:10px}
+.disclaimer{font-size:10px;color:#8796ad;margin-top:12px;line-height:1.6}
+@media(max-width:980px){.navlinks{gap:15px}.hero-grid{gap:30px}.pillar-grid,.tools-grid,.roadmap-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.wrap{width:min(100% - 32px,var(--max))}.topline{font-size:10px}.nav{height:66px}.navlinks,.navright .btn{display:none}.menu{display:block}.hero{padding:70px 0 60px}.hero-grid{grid-template-columns:1fr}.dashboard{transform:none;margin-top:12px}.hero h1{letter-spacing:-1.8px}.hero-copy{font-size:14px}.trust-inner{align-items:flex-start;flex-direction:column}.trust-items{gap:14px}.section-head{display:block}.section-head .text-link{display:inline-block;margin-top:17px}section{padding:65px 0}.pillar-grid,.tools-grid,.product-grid,.workflow-grid,.roadmap-grid{grid-template-columns:1fr}.pillar{min-height:0}.calculator-panel{grid-template-columns:1fr}.calc-form{grid-template-columns:1fr 1fr}.calc-form .btn{grid-column:1/-1}.agent-layout{grid-template-columns:1fr;gap:28px}.affiliate{grid-template-columns:1fr}.cta-inner{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column}.product-body p{min-height:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="topline"><strong>QA Productivity Hub</strong> <span>·</span> A practical toolkit for modern software testing teams</div>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z"/><path d="m6.5 8.5 1.5 1.5 3-3"/></svg></span><span class="brand-copy"><span class="brand-owner">Sriram AI Labs</span><span class="brand-name">QA Productivity <em>Hub</em></span></span></a>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#tools">Free tools</a><a href="#downloads">Downloads</a><a href="#workflows">Workflows</a><a href="#agents">AI agents</a><a href="#roadmap">Our approach</a></nav>
+  <div class="navright"><a class="btn btn-primary" href="#tools">Explore tools <span>↗</span></a><button class="menu" onclick="document.getElementById('tools').scrollIntoView()">☰</button></div>
+ </div>
+</header>
+
+<main id="home">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow">The QA engineer's productivity toolkit</div>
+   <h1>Work smarter.<br><span>Test better.</span><br>Ship with confidence.</h1>
+   <p class="hero-copy">Practical calculators, ready-to-use QA resources and AI-powered automation — designed to make everyday testing work clearer, faster and more consistent.</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#tools">Explore free calculators <span>→</span></a><a class="btn btn-ghost" href="#downloads">Browse QA products</a></div>
+   <div class="hero-note"><span><b class="tick">✓</b> Useful free tools</span><span><b class="tick">✓</b> Practical templates</span><span><b class="tick">✓</b> AI-assisted workflows</span></div>
+  </div>
+  <div class="dashboard" aria-label="Illustrative QA productivity dashboard">
+   <div class="dash-top"><div class="dash-brand">QA WORKSPACE <span style="color:#8b9ab0;font-weight:400">/ OVERVIEW</span></div><span class="live">● PRODUCT PREVIEW</span></div>
+   <div class="dash-label">Your testing snapshot</div><div class="dash-title">Quality activity at a glance</div>
+   <div class="metric-grid"><div class="metric"><small>Requirement coverage</small><b>92%</b><i>↗</i></div><div class="metric"><small>Test cases prepared</small><b>128</b><i>↗</i></div><div class="metric"><small>Automation candidates</small><b>34</b><i>↗</i></div><div class="metric"><small>Open defects</small><b>07</b><i style="color:#c58a32">●</i></div></div>
+   <div class="dash-label">Example workstream progress</div>
+   <div class="progress-list"><div class="progress-row"><span>Test design</span><b>86%</b><div class="bar"><span style="width:86%"></span></div></div><div class="progress-row"><span>Execution readiness</span><b>72%</b><div class="bar"><span style="width:72%"></span></div></div><div class="progress-row"><span>Automation coverage</span><b>64%</b><div class="bar"><span style="width:64%"></span></div></div></div>
+   <div class="dash-bottom"><span>Illustrative dashboard preview</span><span>QA HUB UI CONCEPT</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="trust"><div class="wrap trust-inner"><div class="trust-label">Built around real QA work</div><div class="trust-items"><span>TEST DESIGN</span><span>TEST ESTIMATION</span><span>API & WEB TESTING</span><span>AI AUTOMATION</span><span>QUALITY METRICS</span></div></div></div>
+
+<section id="platform">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">One hub · four product pillars</div><h2>Everything you need to<br>work more effectively in QA.</h2><p class="section-intro">Start with a free utility. Pick up a ready-made resource. Automate a repetitive task. Move to an AI agent when you need a repeatable workflow.</p></div><a class="text-link" href="#roadmap">See how it fits together →</a></div>
+  <div class="pillar-grid">
+   <a class="pillar" href="#tools"><div class="pillar-icon">⌗</div><h3>Free calculators</h3><p>Quick, transparent tools for coverage, effort estimation, automation ROI and defect metrics.</p><div class="pillar-foot">Attract organic traffic ↗</div></a>
+   <a class="pillar" href="#downloads"><div class="pillar-icon">▤</div><h3>Digital downloads</h3><p>Practical Excel templates, prompt libraries and QA kits you can use in your daily work.</p><div class="pillar-foot">Generate initial sales ↗</div></a>
+   <a class="pillar" href="#workflows"><div class="pillar-icon">⤳</div><h3>n8n workflows</h3><p>Importable automation templates with setup guides, examples and clear prerequisites.</p><div class="pillar-foot">Sell automation expertise ↗</div></a>
+   <a class="pillar" href="#agents"><div class="pillar-icon">✳</div><h3>Subscription agents</h3><p>Hosted AI-powered QA assistants designed around repeat tasks and ongoing value.</p><div class="pillar-foot">Build recurring revenue ↗</div></a>
+  </div>
+ </div>
+</section>
+
+<section class="soft" id="tools">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">01 / Free QA tools</div><h2>Small tools. Clearer decisions.</h2><p class="section-intro">Free calculators with visible formulas and assumptions. Use them for quick planning — then adapt the result to your team's process.</p></div><span class="text-link">Free to use · No sign-up concept</span></div>
+  <div class="tools-grid">
+   <article class="tool-card"><div class="tool-top"><span class="tool-symbol">◉</span><span class="status demo">Interactive demo</span></div><h3>Test Coverage Calculator</h3><p>Calculate the percentage of requirements covered by test cases and identify the remaining gap.</p><button class="tool-link" onclick="document.getElementById('coverageCalc').scrollIntoView({behavior:'smooth'})">Try quick calculator ↗</button></article>
+   <article class="tool-card"><div class="tool-top"><span class="tool-symbol">◷</span><span class="status">Planned</span></div><h3>QA Estimation Calculator</h3><p>Estimate execution effort from test volume, cycle count, time per test and retest allowance.</p><span class="tool-link">Coming in the free tools collection</span></article>
+   <article class="tool-card"><div class="tool-top"><span class="tool-symbol">↗</span><span class="status">Planned</span></div><h3>Automation ROI Calculator</h3><p>Compare manual and automated execution effort, maintenance overhead and break-even time.</p><span class="tool-link">Coming in the free tools collection</span></article>
+   <article class="tool-card"><div class="tool-top"><span class="tool-symbol">▥</span><span class="status">Planned</span></div><h3>Defect Density Calculator</h3><p>Calculate defects relative to a selected software-size measure, with the unit clearly stated.</p><span class="tool-link">Coming in the free tools collection</span></article>
+  </div>
+  <div class="calculator-panel" id="coverageCalc">
+   <div class="calc-copy"><div class="kicker">Live page prototype</div><h3>Test Coverage Calculator</h3><p>Enter the total number of requirements and how many have test coverage. This is requirement coverage, not code coverage.</p></div>
+   <div class="calc-form"><div class="field"><label for="totalReq">Total requirements</label><input id="totalReq" type="number" min="0" value="50"></div><div class="field"><label for="coveredReq">Covered requirements</label><input id="coveredReq" type="number" min="0" value="42"></div><button class="btn btn-primary" onclick="calculateCoverage()">Calculate</button><div class="calc-result" id="calcResult" role="status"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="downloads">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker">02 / Digital downloads</div><h2>Ready-made resources for real QA tasks.</h2><p class="section-intro">Downloadable products designed to save setup time. Start with the existing AI QA kit, then expand into focused templates and prompt packs.</p></div><a class="text-link" href="#contact">Ask about a product →</a></div>
+  <div class="product-grid">
+   <article class="product-card"><div class="product-art"><div class="sheet"><div class="sheet-line blue"></div><div class="sheet-line"></div><div class="sheet-line short"></div><div class="sheet-line"></div><div class="sheet-line blue"></div><div class="sheet-line short"></div></div></div><div class="product-body"><div class="product-meta"><span>Existing product</span><span>Prompt kit</span></div><h3>AI QA Test Case Kit</h3><p>A practical starter pack of QA prompts and spreadsheet resources for generating and organizing test cases with AI.</p><div class="product-tags"><span>QA prompts</span><span>Excel templates</span><span>AI-assisted</span></div><div class="product-action"><span>Digital download</span><a href="#contact">Product details →</a></div></div></article>
+   <article class="product-card"><div class="product-art green"><div class="sheet"><div class="sheet-line blue"></div><div class="sheet-line"></div><div class="sheet-line"></div><div class="sheet-line short"></div><div class="sheet-line blue"></div><div class="sheet-line"></div></div></div><div class="product-body"><div class="product-meta"><span>Planned product</span><span>Spreadsheet bundle</span></div><h3>Advanced QA Excel Templates</h3><p>Test execution tracker, defect log, traceability matrix, regression tracker and a test summary dashboard.</p><div class="product-tags"><span>Excel</span><span>Test management</span><span>Reporting</span></div><div class="product-action"><span>Template bundle</span><a href="#contact">Register interest →</a></div></div></article>
+   <article class="product-card"><div class="product-art amber"><div class="sheet"><div class="sheet-line blue"></div><div class="sheet-line short"></div><div class="sheet-line"></div><div class="sheet-line blue"></div><div class="sheet-line"></div><div class="sheet-line short"></div></div></div><div class="product-body"><div class="product-meta"><span>Planned product</span><span>Prompt library</span></div><h3>AI QA Prompt Library</h3><p>Focused prompts for API testing, edge cases, negative scenarios, regression planning and bug analysis.</p><div class="product-tags"><span>API testing</span><span>Edge cases</span><span>Prompt examples</span></div><div class="product-action"><span>Prompt collection</span><a href="#contact">Register interest →</a></div></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="workflow" id="workflows">
+ <div class="wrap">
+  <div class="section-head"><div><div class="kicker" style="color:#9bb9ff">03 / n8n workflow products</div><h2>Turn repeatable QA tasks<br>into reusable automations.</h2><p class="section-intro">Documented workflow templates for teams who want to connect AI with the tools they already use. Each product should include setup steps, sample data and credential guidance.</p></div><span class="text-link" style="color:#a9c4ff">Import · Configure · Run</span></div>
+  <div class="workflow-grid">
+   <article class="workflow-card"><div class="number">WORKFLOW 01</div><h3>AI Test Case Generator</h3><p>Turn a user story or requirement into structured test scenarios and test cases, ready for review and export.</p><span class="mini">Existing build · package first</span></article>
+   <article class="workflow-card"><div class="number">WORKFLOW 02</div><h3>AI Bug Report Generator</h3><p>Transform rough issue notes into clearer, consistent bug reports with reproduction steps and expected results.</p><span class="mini">Planned workflow</span></article>
+   <article class="workflow-card"><div class="number">WORKFLOW 03</div><h3>AI Test Plan Generator</h3><p>Create a first-draft test plan from project context, scope, risks, environments and delivery constraints.</p><span class="mini">Planned workflow</span></article>
+   <article class="workflow-card"><div class="number">WORKFLOW 04</div><h3>User Story to Test Scenarios</h3><p>Extract acceptance criteria and generate positive, negative and boundary test scenarios.</p><span class="mini">Planned workflow</span></article>
+   <article class="workflow-card"><div class="number">WORKFLOW 05</div><h3>Regression Suite Assistant</h3><p>Help organize candidate regression scenarios based on changed features and user-provided risk context.</p><span class="mini">Planned workflow</span></article>
+   <article class="workflow-card"><div class="number">PRODUCT STANDARD</div><h3>Built to be handed over</h3><p>Every workflow package should explain prerequisites, API costs, credential setup, limitations and support boundaries.</p><span class="mini">Documented & testable</span></article>
+  </div>
+ </div>
+</section>
+
+<section id="agents">
+ <div class="wrap agent-layout">
+  <div><div class="kicker">04 / Subscription AI agents</div><h2>Your repeat QA tasks, assisted by AI.</h2><p class="section-intro">The longer-term product direction: a simple hosted workspace where QA professionals can generate, review and export useful testing assets — with transparent usage limits.</p>
+   <div class="agent-list">
+    <div class="agent-row"><span class="agent-ico">✳</span><div><b>Hosted AI Test Case Generator</b><small>Initial subscription product · planned MVP</small></div></div>
+    <div class="agent-row"><span class="agent-ico">▤</span><div><b>AI Test Plan Assistant</b><small>Potential follow-on agent</small></div></div>
+    <div class="agent-row"><span class="agent-ico">⌕</span><div><b>QA Analysis Assistant</b><small>Potential follow-on agent</small></div></div>
+   </div>
+  </div>
+  <div class="agent-preview">
+   <div class="agent-head"><div><b>QA Agent Workspace</b><br><small>Concept preview · not connected to an AI service</small></div><span class="status">UI concept</span></div>
+   <div class="chat"><div class="bubble user">Create test cases for password reset using email OTP.</div><div class="bubble ai">I'll structure a first draft across happy path, validation, security and boundary scenarios. Please review the generated cases against your product requirements.</div>
+    <div class="generated"><b>Generated test case preview</b><div class="case"><span>TC-001 · Valid OTP reset</span><span class="pass">Positive</span></div><div class="case"><span>TC-002 · Expired OTP</span><span>Negative</span></div><div class="case"><span>TC-003 · Invalid OTP</span><span>Negative</span></div><div class="case"><span>TC-004 · OTP retry limit</span><span>Boundary</span></div></div>
+   </div>
+   <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:13px;color:#8290a4;font-size:10px"><span>Human review recommended</span><span>Export: XLSX · CSV</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="roadmap" id="roadmap">
+ <div class="wrap">
+  <div class="kicker">How the business grows</div><h2>Build in stages. Validate at every step.</h2><p class="section-intro">The roadmap keeps the first release focused while creating a path from free utility to recurring products.</p>
+  <div class="roadmap-grid">
+   <article class="road"><div class="road-num">STAGE 01 · START HERE</div><h3>Free calculators</h3><p>Earn attention by solving small, specific QA problems.</p><ul><li>Test coverage</li><li>QA estimation</li><li>Automation ROI</li><li>Defect density</li></ul></article>
+   <article class="road"><div class="road-num">STAGE 02 · FIRST SALES</div><h3>Digital downloads</h3><p>Convert relevant visitors with useful, ready-to-use resources.</p><ul><li>AI QA Test Case Kit</li><li>QA Excel templates</li><li>AI QA prompt library</li></ul></article>
+   <article class="road"><div class="road-num">STAGE 03 · AUTOMATION</div><h3>n8n workflows</h3><p>Package practical automation expertise into documented products.</p><ul><li>Test case generator</li><li>Bug report generator</li><li>Test plan workflows</li></ul></article>
+   <article class="road"><div class="road-num">STAGE 04 · RECURRING</div><h3>Subscription agents</h3><p>Validate repeat usage before investing in a larger hosted platform.</p><ul><li>Hosted test case agent</li><li>Usage-based tiers</li><li>Future QA assistants</li></ul></article>
+  </div>
+  <div class="affiliate"><div><h3>Also planned: carefully selected QA affiliate resources</h3><p>Relevant testing platforms, developer tools, hosting and AI services may become an additional revenue stream. Recommendations will be based on usefulness, with affiliate relationships disclosed clearly.</p></div><span class="status">Supplementary stream</span></div>
+ </div>
+</section>
+
+<section class="cta" id="contact"><div class="wrap cta-inner"><div><div class="kicker">Made for the QA community</div><h2>What would make your QA work easier?</h2><p>Explore the first tools, share feedback or register interest in an upcoming product.</p></div><a class="btn btn-primary" href="mailto:hello@example.com?subject=QA%20Productivity%20Hub%20enquiry">Get in touch <span>↗</span></a></div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="footer-grid">
+  <div><a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z"/></svg></span><span class="brand-copy"><span class="brand-owner">Sriram AI Labs</span><span class="brand-name">QA Productivity <em>Hub</em></span></span></a><p class="footer-about">Practical QA calculators, digital resources and AI-powered automation for software testing professionals.</p></div>
+  <div class="footer-col"><b>Explore</b><a href="#tools">Free calculators</a><a href="#downloads">Digital downloads</a><a href="#workflows">n8n workflows</a><a href="#agents">AI agents</a></div>
+  <div class="footer-col"><b>Resources</b><a href="#roadmap">Our approach</a><a href="#contact">Contact</a><a href="#platform">Product pillars</a></div>
+  <div class="footer-col"><b>Coming next</b><a href="#tools">QA estimation</a><a href="#downloads">Template bundle</a><a href="#agents">Hosted AI agent</a></div>
+ </div>
+ <div class="footer-bottom"><span>© <span id="year"></span> QA Productivity Hub. All rights reserved.</span><span>Built for better testing decisions.</span></div>
+ <p class="disclaimer">Concept website preview. Product availability, integrations, prices and subscription features should be updated before public launch. AI-generated testing content must be reviewed by a qualified person.</p>
+</div></footer>
+<script>
+function calculateCoverage(){
+ const total=Number(document.getElementById('totalReq').value);
+ const covered=Number(document.getElementById('coveredReq').value);
+ const out=document.getElementById('calcResult');
+ out.style.display='block';
+ if(!Number.isInteger(total)||!Number.isInteger(covered)||total<0||covered<0||covered>total){
+  out.textContent='Please enter non-negative whole numbers, with covered requirements no greater than total requirements.';return;
+ }
+ if(total===0){out.textContent='Enter at least 1 total requirement to calculate coverage.';return;}
+ const pct=(covered/total*100).toFixed(1);
+ out.innerHTML='Coverage: <strong>'+pct+'%</strong> · Covered: <strong>'+covered+'</strong> · Not covered: <strong>'+(total-covered)+'</strong>';
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
