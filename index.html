@@ -175,14 +175,14 @@ footer .brand{color:white}footer .brand-owner{color:#9aa9bd}footer .brand-name e
  <div class="wrap">
   <div class="section-head"><div><div class="kicker">01 / Free QA tools</div><h2>Small tools. Clearer decisions.</h2><p class="section-intro">Free calculators with visible formulas and assumptions. Use them for quick planning — then adapt the result to your team's process.</p></div><span class="text-link">Free to use · No sign-up concept</span></div>
   <div class="tools-grid">
-   <article class="tool-card"><div class="tool-top"><span class="tool-symbol">◉</span><span class="status demo">Interactive demo</span></div><h3>Test Coverage Calculator</h3><p>Calculate the percentage of requirements covered by test cases and identify the remaining gap.</p><button class="tool-link" onclick="document.getElementById('coverageCalc').scrollIntoView({behavior:'smooth'})">Try quick calculator ↗</button></article>
+   <article class="tool-card"><div class="tool-top"><span class="tool-symbol">◉</span><span class="status demo">Available now</span></div><h3>Test Coverage Calculator</h3><p>Measure requirement coverage and test execution status, and identify the remaining testing gap.</p><a class="tool-link" href="test-coverage-calculator.html">Open calculator ↗</a></article>
    <article class="tool-card"><div class="tool-top"><span class="tool-symbol">◷</span><span class="status">Planned</span></div><h3>QA Estimation Calculator</h3><p>Estimate execution effort from test volume, cycle count, time per test and retest allowance.</p><span class="tool-link">Coming in the free tools collection</span></article>
    <article class="tool-card"><div class="tool-top"><span class="tool-symbol">↗</span><span class="status">Planned</span></div><h3>Automation ROI Calculator</h3><p>Compare manual and automated execution effort, maintenance overhead and break-even time.</p><span class="tool-link">Coming in the free tools collection</span></article>
    <article class="tool-card"><div class="tool-top"><span class="tool-symbol">▥</span><span class="status">Planned</span></div><h3>Defect Density Calculator</h3><p>Calculate defects relative to a selected software-size measure, with the unit clearly stated.</p><span class="tool-link">Coming in the free tools collection</span></article>
   </div>
-  <div class="calculator-panel" id="coverageCalc">
-   <div class="calc-copy"><div class="kicker">Live page prototype</div><h3>Test Coverage Calculator</h3><p>Enter the total number of requirements and how many have test coverage. This is requirement coverage, not code coverage.</p></div>
-   <div class="calc-form"><div class="field"><label for="totalReq">Total requirements</label><input id="totalReq" type="number" min="0" value="50"></div><div class="field"><label for="coveredReq">Covered requirements</label><input id="coveredReq" type="number" min="0" value="42"></div><button class="btn btn-primary" onclick="calculateCoverage()">Calculate</button><div class="calc-result" id="calcResult" role="status"></div></div>
+  <div class="calculator-panel" style="grid-template-columns:1fr auto">
+   <div class="calc-copy"><div class="kicker">Free interactive tool</div><h3>Ready to measure your test coverage?</h3><p>Open the dedicated calculator to measure requirement coverage and execution status with clear validation and formulas.</p></div>
+   <a class="btn btn-primary" href="test-coverage-calculator.html">Open Test Coverage Calculator ↗</a>
   </div>
  </div>
 </section>
