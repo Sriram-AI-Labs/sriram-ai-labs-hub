@@ -34,7 +34,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#101b2d 0%,#142844 58%,#183a60 100%);color:white;padding:92px 0 86px}
 .hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-130px;top:-260px;background:radial-gradient(circle,#2e69dd44,transparent 68%)}
 .hero:after{content:"";position:absolute;inset:0;opacity:.14;background-image:linear-gradient(#9ab5e5 1px,transparent 1px),linear-gradient(90deg,#9ab5e5 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,black)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:58px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a9c4ff;font:11px "Space Mono",monospace;text-transform:uppercase;letter-spacing:.12em;margin-bottom:22px}
 .eyebrow:before{content:"";width:24px;height:1px;background:#7fa7ff}
 .hero h1{font:800 clamp(40px,5.2vw,65px)/1.06 Manrope,sans-serif;letter-spacing:-2.8px;margin:0;max-width:680px}
@@ -42,7 +42,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .hero-copy{font-size:16px;line-height:1.8;color:#c1ccdc;max-width:560px;margin:24px 0 30px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}.hero .btn-primary{background:#fff;color:#1748bd;box-shadow:none}.hero .btn-primary:hover{background:#eaf0ff}.hero .btn-ghost{color:#fff;border-color:#ffffff48;background:#ffffff0a}.hero .btn-ghost:hover{background:#ffffff16}
 .hero-note{margin-top:28px;color:#9fb0c7;font-size:12px;display:flex;gap:18px;flex-wrap:wrap}.hero-note span{display:flex;align-items:center;gap:7px}.tick{color:#63d7b2;font-weight:bold}
-.dashboard{background:#fff;border:1px solid #ffffff35;border-radius:18px;padding:19px;color:var(--ink);box-shadow:0 28px 70px #07122566;transform:rotate(1deg)}
+.dashboard{background:#fff;border:1px solid #ffffff35;border-radius:18px;padding:19px;color:var(--ink);box-shadow:0 28px 70px #07122566;transform:none;align-self:center;width:100%;box-sizing:border-box}
 .dash-top{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 16px;border-bottom:1px solid var(--line)}
 .dash-brand{font:700 12px Manrope}.live{font:10px "Space Mono";color:var(--green);background:#e9f8f1;padding:6px 9px;border-radius:20px}
 .dash-label{font:10px "Space Mono";color:#8a97a9;text-transform:uppercase;letter-spacing:.1em;margin:18px 0 8px}
@@ -175,14 +175,14 @@ footer .brand{color:white}footer .brand-owner{color:#9aa9bd}footer .brand-name e
  <div class="wrap">
   <div class="section-head"><div><div class="kicker">01 / Free QA tools</div><h2>Small tools. Clearer decisions.</h2><p class="section-intro">Free calculators with visible formulas and assumptions. Use them for quick planning — then adapt the result to your team's process.</p></div><span class="text-link">Free to use · No sign-up concept</span></div>
   <div class="tools-grid">
-   <article class="tool-card"><div class="tool-top"><span class="tool-symbol">◉</span><span class="status demo">Available now</span></div><h3>Test Coverage Calculator</h3><p>Measure requirement coverage and test execution status, and identify the remaining testing gap.</p><a class="tool-link" href="test-coverage-calculator.html">Open calculator ↗</a></article>
+   <article class="tool-card"><div class="tool-top"><span class="tool-symbol">◉</span><span class="status demo">Interactive demo</span></div><h3>Test Coverage Calculator</h3><p>Calculate the percentage of requirements covered by test cases and identify the remaining gap.</p><button class="tool-link" onclick="document.getElementById('coverageCalc').scrollIntoView({behavior:'smooth'})">Try quick calculator ↗</button></article>
    <article class="tool-card"><div class="tool-top"><span class="tool-symbol">◷</span><span class="status">Planned</span></div><h3>QA Estimation Calculator</h3><p>Estimate execution effort from test volume, cycle count, time per test and retest allowance.</p><span class="tool-link">Coming in the free tools collection</span></article>
    <article class="tool-card"><div class="tool-top"><span class="tool-symbol">↗</span><span class="status">Planned</span></div><h3>Automation ROI Calculator</h3><p>Compare manual and automated execution effort, maintenance overhead and break-even time.</p><span class="tool-link">Coming in the free tools collection</span></article>
    <article class="tool-card"><div class="tool-top"><span class="tool-symbol">▥</span><span class="status">Planned</span></div><h3>Defect Density Calculator</h3><p>Calculate defects relative to a selected software-size measure, with the unit clearly stated.</p><span class="tool-link">Coming in the free tools collection</span></article>
   </div>
-  <div class="calculator-panel" style="grid-template-columns:1fr auto">
-   <div class="calc-copy"><div class="kicker">Free interactive tool</div><h3>Ready to measure your test coverage?</h3><p>Open the dedicated calculator to measure requirement coverage and execution status with clear validation and formulas.</p></div>
-   <a class="btn btn-primary" href="test-coverage-calculator.html">Open Test Coverage Calculator ↗</a>
+  <div class="calculator-panel" id="coverageCalc">
+   <div class="calc-copy"><div class="kicker">Live page prototype</div><h3>Test Coverage Calculator</h3><p>Enter the total number of requirements and how many have test coverage. This is requirement coverage, not code coverage.</p></div>
+   <div class="calc-form"><div class="field"><label for="totalReq">Total requirements</label><input id="totalReq" type="number" min="0" value="50"></div><div class="field"><label for="coveredReq">Covered requirements</label><input id="coveredReq" type="number" min="0" value="42"></div><button class="btn btn-primary" onclick="calculateCoverage()">Calculate</button><div class="calc-result" id="calcResult" role="status"></div></div>
   </div>
  </div>
 </section>
